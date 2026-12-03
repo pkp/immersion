@@ -65,7 +65,7 @@
 			</p>
 		{/if}
 
-		{if $issue->getDatePublished()}
+		{if $includeIssuePublishDate && $issue->getDatePublished()}
 			<p class="issue__meta">{translate key="plugins.themes.immersion.issue.published"} {$issue->getDatePublished()|date_format:$dateFormatLong}</p>
 		{/if}
 		{/strip}
