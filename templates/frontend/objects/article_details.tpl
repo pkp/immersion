@@ -164,6 +164,16 @@
 									{/if}
 								{/foreach}
 							{/if}
+							{if $author->getLocalizedContributorRoleNames()}
+								<div class="article-details__author-contributor-roles">
+									{foreach $author->getLocalizedContributorRoleNames() as $contributorRoleName}
+										{strip}
+										{$contributorRoleName|escape}
+										{if !$contributorRoleName@last}{translate key="common.commaListSeparator"}{/if}
+										{/strip}
+									{/foreach}
+								</div>
+							{/if}
 							{if $author->getData('orcid')}
 								<div class="article-details__author-orcid">
 									<a href="{$author->getData('orcid')|escape}" target="_blank">
