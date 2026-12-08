@@ -65,9 +65,6 @@ msgstr "Buka terbitan lengkap"
 msgid "plugins.themes.immersion.about.journal"
 msgstr "Tentang jurnal"
 
-msgid "plugins.themes.immersion.adminMenu"
-msgstr "Menu Admin"
-
 msgid "plugins.themes.immersion.language.toggle"
 msgstr "Ubah bahasa. Bahasa saat ini adalah:"
 
@@ -83,6 +80,7 @@ msgstr "Deskripsi Terbitan"
 msgid "plugins.themes.immersion.issue.published"
 msgstr "Telah Terbit"
 
+#, fuzzy
 msgid "editor.issues.sectionArea"
 msgstr "Opsi pada seksi terbitan"
 
@@ -92,6 +90,7 @@ msgstr "Warna bagian pengumuman pada halaman beranda jurnal"
 msgid "plugins.themes.immersion.section.coverPage"
 msgstr "Bagian Gambah Sampul"
 
+#, fuzzy
 msgid "plugins.themes.immersion.colorPickInstructions"
 msgstr ""
 "Pilihlah warna seksi untuk ditampilkan pada halaman jurnal. Kode hex HTML "

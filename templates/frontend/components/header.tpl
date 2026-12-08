@@ -38,7 +38,7 @@
 <header class="main-header"
         id="immersion_content_header"{if $immersionHomepageImage} style="background-image: url('{$publicFilesDir}/{$immersionHomepageImage.uploadName|escape:"url"}')"{/if}>
 	<div class="container-fluid">
-		<nav class="main-header__admin{if $localeShow} locale-enabled{else} locale-disabled{/if}" aria-label="{translate key="plugins.themes.immersion.adminMenu"}">
+		<nav class="main-header__admin{if $localeShow} locale-enabled{else} locale-disabled{/if}" aria-label="{translate key="common.navigation.user"}">
 
 			{* User navigation *}
 			{capture assign="userMenu"}

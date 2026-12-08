@@ -66,4 +66,4 @@ This plugin is licensed under the GNU General Public License. See the file LICEN
 
 The Roboto font is distributed under the terms of the [Apache License, 2.0](http://www.apache.org/licenses/LICENSE-2.0). The Spectral font is distributed under the terms of the [Open Font License](https://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&id=OFL).
 
-The bundled [Bootstrap](https://getbootstrap.com/), [Popper](https://popper.js.org/) and [Spectrum](https://github.com/bgrins/spectrum) libraries are distributed under the terms of the [MIT License](https://opensource.org/licenses/MIT).
+The bundled [Bootstrap](https://getbootstrap.com/) and [Popper](https://popper.js.org/) libraries are distributed under the terms of the [MIT License](https://opensource.org/licenses/MIT).

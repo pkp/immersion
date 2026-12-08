@@ -88,6 +88,20 @@
 			<section class="col-md-8">
 				{call_hook name="Templates::Search::SearchResults::PreResults"}
 
+				<h2 class="visually-hidden">{translate key="search.searchResults"}</h2>
+
+				{* Number of results, announced to screen readers *}
+				{if !$results->wasEmpty()}
+					<div class="visually-hidden" role="status">
+						{if $results->count > 1}
+							{* Not count=, which looks for a plural form that this key doesn't have *}
+							{translate key="search.searchResults.foundPlural" params=["count" => $results->count]}
+						{else}
+							{translate key="search.searchResults.foundSingle"}
+						{/if}
+					</div>
+				{/if}
+
 				{* Search results, finally! *}
 				<div class="search_results">
 					{iterate from=results item=result}

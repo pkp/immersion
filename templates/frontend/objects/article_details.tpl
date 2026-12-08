@@ -402,27 +402,6 @@
 		</figure>
 	{/if}
 
-	{* Display other versions *}
-	{if $publication->getData('datePublished')}
-		{if count($article->getPublishedPublications()) > 1}
-		<h2 class="article-side__title">{translate key="submission.versions"}</h2>
-		<ul>
-		{foreach from=array_reverse($article->getPublishedPublications()) item=iPublication}
-			{capture assign="name"}{translate key="submission.versionIdentity" datePublished=$iPublication->getData('datePublished')|date_format:$dateFormatLong version=$iPublication->getData('version')}{/capture}
-			<li>
-				{if $iPublication->getId() === $publication->getId()}
-					{$name}
-				{elseif $iPublication->getId() === $currentPublication->getId()}
-					<a href="{url page="article" op="view" path=$article->getBestId()}">{$name}</a>
-				{else}
-					<a href="{url page="article" op="view" path=$article->getBestId()|to_array:"version":$iPublication->getId()}">{$name}</a>
-				{/if}
-			</li>
-		{/foreach}
-		</ul>
-		{/if}
-	{/if}
-
 	{* Keywords *}
 	{if !empty($publication->getLocalizedData('keywords'))}
 		<h2 class="article-side__title">{translate key="article.subject"}</h2>

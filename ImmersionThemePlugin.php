@@ -152,14 +152,6 @@ class ImmersionThemePlugin extends ThemePlugin
             'Templates::Editor::Issues::IssueData::AdditionalMetadata',
             [$this, 'callbackTemplateIssueForm']
         );
-
-        // Load colorpicker on issue management page
-        $this->addStyle('spectrum', '/resources/dist/spectrum-1.8.0.css', [
-            'contexts' => 'backend-manageIssues',
-        ]);
-        $this->addScript('spectrum', '/resources/dist/spectrum-1.8.0.js', [
-            'contexts' => 'backend-manageIssues',
-        ]);
     }
 
     /**
@@ -226,7 +218,12 @@ class ImmersionThemePlugin extends ThemePlugin
 
         // pkp/pkp-lib#11974
         foreach ($immersionSectionColors as $sectionId => $sectionColor) {
-            if (!preg_match('/^#[0-9a-fA-F]{1,6}$/', $sectionColor)) unset($immersionSectionColors[$sectionId]);
+            if (!is_string($sectionColor) || !preg_match('/^#[0-9a-fA-F]{1,6}$/', $sectionColor)) unset($immersionSectionColors[$sectionId]);
+        }
+
+        // No articles are listed, e.g. when the journal's publishing mode is "none"
+        if (!is_array($publishedSubmissionsInSection)) {
+            return false;
         }
 
         $sections = Repo::section()->getByIssueId($issue->getId());
@@ -246,12 +243,13 @@ class ImmersionThemePlugin extends ThemePlugin
             foreach ($sections as $section) { /** @var Section $section */
                 if ($section->getId() == $sectionId) {
                     // Set section and its background color
+                    $sectionColor = $immersionSectionColors[$sectionId] ?? null;
                     $publishedSubmissionsInSection[$sectionId]['section'] = $section;
-                    $publishedSubmissionsInSection[$sectionId]['sectionColor'] = $immersionSectionColors[$sectionId];
+                    $publishedSubmissionsInSection[$sectionId]['sectionColor'] = $sectionColor;
 
                     // Check if section background color is dark
                     $isSectionDark = false;
-                    if ($immersionSectionColors[$sectionId] && $this->isColourDark($immersionSectionColors[$sectionId])) {
+                    if ($sectionColor && $this->isColourDark($sectionColor)) {
                         $isSectionDark = true;
                     }
                     $publishedSubmissionsInSection[$sectionId]['isSectionDark'] = $isSectionDark;
@@ -262,8 +260,8 @@ class ImmersionThemePlugin extends ThemePlugin
                     }
 
                     // Need only the color of the last section that contains articles
-                    if ($publishedSubmissionsInSection[$sectionId]['articles'] && $immersionSectionColors[$sectionId]) {
-                        $lastSectionColor = $immersionSectionColors[$sectionId];
+                    if (!empty($publishedSubmissionsInSection[$sectionId]['articles']) && $sectionColor) {
+                        $lastSectionColor = $sectionColor;
                     }
                 }
             }
@@ -348,9 +346,14 @@ class ImmersionThemePlugin extends ThemePlugin
                 $templateMgr->assign('immersionHomepageImage', $journal->getLocalizedData('homepageImage'));
             }
 
+            // The login modal can't show a captcha, so it isn't used when login requires one
+            $isLoginCaptchaEnabled = (Config::getVar('captcha', 'recaptcha') && Config::getVar('captcha', 'captcha_on_login'))
+                || (Config::getVar('captcha', 'altcha') && Config::getVar('captcha', 'altcha_on_login'));
+
             $templateMgr->assign([
                 'languageToggleLocales' => $locales,
-                'loginUrl' => $loginUrl
+                'loginUrl' => $loginUrl,
+                'isLoginCaptchaEnabled' => $isLoginCaptchaEnabled,
             ]);
         }
     }
@@ -431,6 +434,8 @@ class ImmersionThemePlugin extends ThemePlugin
     /**
      * Read user input from additional fields in the issue editing form
      *
+     * A section's color is only saved when its "use a background color"
+     * checkbox is checked, because a color input can't be left empty.
      * Section colors that are not valid hex colors are discarded.
      *
      * @param $hookName string `issueform::readUserVars`
@@ -445,7 +450,11 @@ class ImmersionThemePlugin extends ThemePlugin
         $request = $this->getRequest();
 
         $immersionSectionColors = [];
+        $enabledSectionColors = (array) $request->getUserVar('immersionSectionColorEnabled');
         foreach ((array) $request->getUserVar('immersionSectionColor') as $sectionId => $sectionColor) {
+            if (empty($enabledSectionColors[$sectionId])) {
+                continue;
+            }
             if (is_string($sectionColor) && preg_match('/^#[0-9a-fA-F]{1,6}$/', $sectionColor)) { // pkp/pkp-lib#11974
                 $immersionSectionColors[(int) $sectionId] = $sectionColor;
             }
