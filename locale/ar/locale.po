@@ -25,6 +25,7 @@ msgstr "نمط مخصص لنظام المجلات المفتوحة 3.1.1+ معد
 msgid "plugins.themes.immersion.colorPick"
 msgstr "منتقي الألوان"
 
+#, fuzzy
 msgid "plugins.themes.immersion.colorPickInstructions"
 msgstr "إختر لوناً للقسم ليتم عرضه به في واجهة المجلة. ينبغي أن يكون ترميزاً رقمياً صحيحاً بتنسيق HTML hex (مثلاً، #ffff00 للون الأصفر)."
 
@@ -34,6 +35,7 @@ msgstr "صورة غلاف القسم"
 msgid "plugins.themes.immersion.announcements.colorPick"
 msgstr "لون قسم الإعلانات على صفحة المجلة الرئيسية"
 
+#, fuzzy
 msgid "editor.issues.sectionArea"
 msgstr "خيارات أقسام الأعداد"
 
@@ -51,9 +53,6 @@ msgstr "القائمة الرئيسية"
 
 msgid "plugins.themes.immersion.language.toggle"
 msgstr "تغيير اللغة. اللغة الحالية هي:"
-
-msgid "plugins.themes.immersion.adminMenu"
-msgstr "قائمة المشرف"
 
 msgid "plugins.themes.immersion.about.journal"
 msgstr "عن المجلة"

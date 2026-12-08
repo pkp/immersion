@@ -75,7 +75,7 @@
 		<section class="row issue-desc">
 			{assign var=issueCover value=$issue->getLocalizedCoverImageUrl()}
 			{if $issueCover}
-				<a class="col-md-2" href="{url op="view" page="issue" path=$issue->getBestIssueId()}">
+				<a class="col-md-2" href="{url router=PKP\core\PKPApplication::ROUTE_PAGE op="view" page="issue" path=$issue->getBestIssueId()}">
 					<img src="{$issueCover|escape}"{if $issue->getLocalizedCoverImageAltText() != ''} alt="{$issue->getLocalizedCoverImageAltText()|escape}"{/if} class="img-fluid">
 				</a>
 			{/if}
@@ -85,13 +85,17 @@
 					<div class="issue-desc__content">
 						{assign var=stringLenght value=280}
 						{assign var=issueDescription value=$issue->getLocalizedDescription()|strip_unsafe_html}
-						{if $issueDescription|strlen <= $stringLenght || $requestedPage == 'issue'}
+						{* Plain text for the shortened description: keep a space between blocks, but don't add one around inline tags *}
+						{assign var=issueDescriptionText value=$issueDescription|regex_replace:'#</(p|div|li|h[1-6]|blockquote|td|th)>|<br\s*/?>#i':' '|strip_tags:false|unescape:"entity"|regex_replace:'/\s+/u':' '|trim}
+						{if $issueDescriptionText|count_characters:true <= $stringLenght || $requestedPage == 'issue'}
 							{$issueDescription}
 						{else}
-							{$issueDescription|substr:0:$stringLenght|mb_convert_encoding:'UTF-8'|replace:'?':''|trim}
+							{* Cut at $stringLenght characters, going back to a space only if there's one in the last 50 characters (e.g. not in Chinese or Japanese text) *}
+							{assign var=issueDescriptionShort value=$issueDescriptionText|String_substr:0:($stringLenght+1)|regex_replace:'/\s+\S{0,50}$/u':''|String_substr:0:$stringLenght}
+							{$issueDescriptionShort|escape}
 							<span class="ellipsis">...</span>
 							<a class="full-issue__link"
-							   href="{url op="view" page="issue" path=$issue->getBestIssueId()}">{translate key="plugins.themes.immersion.issue.fullIssueLink"}</a>
+							   href="{url router=PKP\core\PKPApplication::ROUTE_PAGE op="view" page="issue" path=$issue->getBestIssueId()}">{translate key="plugins.themes.immersion.issue.fullIssueLink"}</a>
 						{/if}
 					</div>
 				</div>

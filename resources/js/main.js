@@ -3,28 +3,25 @@
 		return;
 	}
 
-	const checkboxReviewerInterests = document.getElementById('checkbox-reviewer-interests');
-	if (!checkboxReviewerInterests) {
+	const reviewerCheckboxes = document.querySelectorAll('#reviewerOptinGroup input[type="checkbox"]');
+	if (!reviewerCheckboxes.length) {
 		return;
 	}
 
 	/**
 	 * Reveal the reviewer interests field on the registration form when a
-	 * user has opted to register as a reviewer
+	 * user has opted to register in any reviewer group
 	 *
 	 * @see: /templates/frontend/pages/userRegister.tpl
 	 */
 	function reviewerInterestsToggle() {
-		if (checkboxReviewerInterests.checked) {
-			document.getElementById('reviewerInterests').classList.remove('hidden');
-		} else {
-			document.getElementById('reviewerInterests').classList.add('hidden');
-		}
+		const isReviewer = Array.from(reviewerCheckboxes).some(checkbox => checkbox.checked);
+		document.getElementById('reviewerInterests').classList.toggle('hidden', !isReviewer);
 	}
 
-	// Update interests on page load and when the toggled is toggled
+	// Update interests on page load and when any reviewer checkbox is toggled
 	reviewerInterestsToggle();
-	document.querySelector('#reviewerOptinGroup input').addEventListener('click', reviewerInterestsToggle);
+	reviewerCheckboxes.forEach(checkbox => checkbox.addEventListener('change', reviewerInterestsToggle));
 })();
 
 // Search form, wrapper for select tags
@@ -44,7 +41,11 @@
 
 (function () {
 	
-	// Open login modal when nav menu links clicked
+	// Open login modal when nav menu links clicked. Without the modal (e.g. on
+	// the register page, or when login requires a captcha) the link opens the login page.
+	if (!document.getElementById('loginModal')) {
+		return;
+	}
 	document.querySelectorAll('.nmi_type_user_login').forEach((userLogin) => {
 		userLogin.addEventListener('click', function (event) {
 			event.preventDefault();

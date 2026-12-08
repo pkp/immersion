@@ -28,6 +28,7 @@ msgstr ""
 msgid "plugins.themes.immersion.colorPick"
 msgstr "Обрати колір"
 
+#, fuzzy
 msgid "plugins.themes.immersion.colorPickInstructions"
 msgstr ""
 "Оберіть колір для розділу, який буде відображатися на сайті журналу. Має "
@@ -39,6 +40,7 @@ msgstr "Малюнок обкладинки розділу"
 msgid "plugins.themes.immersion.announcements.colorPick"
 msgstr "Колір розділу оголошень на головній сторінці журналу"
 
+#, fuzzy
 msgid "editor.issues.sectionArea"
 msgstr "Налаштування для розділів випуску"
 
@@ -56,9 +58,6 @@ msgstr "Головне меню"
 
 msgid "plugins.themes.immersion.language.toggle"
 msgstr "Змінити мову. Поточна мова:"
-
-msgid "plugins.themes.immersion.adminMenu"
-msgstr "Адмінменю"
 
 msgid "plugins.themes.immersion.about.journal"
 msgstr "Про журнал"

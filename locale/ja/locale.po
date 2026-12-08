@@ -34,6 +34,7 @@ msgstr "セクション表紙画像"
 msgid "plugins.themes.immersion.announcements.colorPick"
 msgstr "雑誌のホームページのお知らせセクションの色"
 
+#, fuzzy
 msgid "editor.issues.sectionArea"
 msgstr "巻号のセクションのオプション"
 
@@ -45,9 +46,6 @@ msgstr "メインメニュー"
 
 msgid "plugins.themes.immersion.language.toggle"
 msgstr "言語変更。選択中の言語は次のとおりです:"
-
-msgid "plugins.themes.immersion.adminMenu"
-msgstr "アドミンメニュー"
 
 msgid "plugins.themes.immersion.about.journal"
 msgstr "本誌について"
@@ -112,6 +110,7 @@ msgstr "ダウンロード数"
 msgid "plugins.themes.immersion.displayStats.noStats"
 msgstr "ダウンロードデータはまだありません。"
 
+#, fuzzy
 msgid "plugins.themes.immersion.colorPickInstructions"
 msgstr ""
 "雑誌のフロントエンドに表示するセクションの色を選択してください。有効な HTML "

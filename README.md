@@ -1,6 +1,6 @@
 # Immersion Theme
 
-An official theme for [OJS 3.1.1+](https://pkp.sfu.ca/ojs/).
+An official theme for [OJS 3](https://pkp.sfu.ca/ojs/).
 
 | main                                                                                                                                               | 3.5.0                                                                                                                                                              | 3.4.0                                                                                                                                                              |
 |----------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -34,6 +34,16 @@ To contribute changes you will need to install this theme from the `main` branch
 
 Note that the main branch may contain code that will not be shipped to the stable release.
 
+## Version Compatibility
+Each OJS version has its own branch of the theme:
+
+| Branch | Theme version | OJS version |
+| --- | --- | --- |
+| `main` | — | Development version of OJS (not for production) |
+| `stable-3_5_0` | 1.1.3 | OJS 3.5.0 |
+| `stable-3_4_0` | 1.1.2 | OJS 3.4.0 |
+| `stable-3_3_0` | 1.1.1 | OJS 3.3.0 |
+
 ## Contributors
 Immersion theme was designed and developed by Sophy, Vitaliy Bezsheiko ([@Vitaliy-1](https://github.com/Vitaliy-1)), John Willinsky, and Kevin Stranack.
 
@@ -55,3 +65,5 @@ For technical question regarding the theme (bugs, enhancements, etc.), please op
 This plugin is licensed under the GNU General Public License. See the file LICENSE for the complete terms of this license.
 
 The Roboto font is distributed under the terms of the [Apache License, 2.0](http://www.apache.org/licenses/LICENSE-2.0). The Spectral font is distributed under the terms of the [Open Font License](https://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&id=OFL).
+
+The bundled [Bootstrap](https://getbootstrap.com/) and [Popper](https://popper.js.org/) libraries are distributed under the terms of the [MIT License](https://opensource.org/licenses/MIT).
