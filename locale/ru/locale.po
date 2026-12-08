@@ -67,9 +67,6 @@ msgstr "Посмотреть полный выпуск"
 msgid "plugins.themes.immersion.about.journal"
 msgstr "О журнале"
 
-msgid "plugins.themes.immersion.adminMenu"
-msgstr "Меню администрирования"
-
 msgid "plugins.themes.immersion.language.toggle"
 msgstr "Изменить язык. Текущий язык:"
 
@@ -85,6 +82,7 @@ msgstr "Описание выпуска"
 msgid "plugins.themes.immersion.issue.published"
 msgstr "Опубликован"
 
+#, fuzzy
 msgid "editor.issues.sectionArea"
 msgstr "Настройки для разделов выпуска"
 
@@ -94,6 +92,7 @@ msgstr "Цвет раздела объявлений на главной стр�
 msgid "plugins.themes.immersion.section.coverPage"
 msgstr "Изображение обложки раздела"
 
+#, fuzzy
 msgid "plugins.themes.immersion.colorPickInstructions"
 msgstr ""
 "Выберите цвет для отображения раздела на страницах журнала. Должен быть "

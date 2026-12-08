@@ -69,9 +69,6 @@ msgstr "Se hele nummeret"
 msgid "plugins.themes.immersion.about.journal"
 msgstr "Om tidsskriftet"
 
-msgid "plugins.themes.immersion.adminMenu"
-msgstr "Administrasjonsmeny"
-
 msgid "plugins.themes.immersion.language.toggle"
 msgstr "Endre språk. Valgt språk er:"
 
@@ -87,6 +84,7 @@ msgstr "Nummerbeskrivelse"
 msgid "plugins.themes.immersion.issue.published"
 msgstr "Publisert"
 
+#, fuzzy
 msgid "editor.issues.sectionArea"
 msgstr "Valg for numres seksjoner"
 
@@ -96,6 +94,7 @@ msgstr "Oppslagsseksjones farge på tidsskriftets hjemmeside"
 msgid "plugins.themes.immersion.section.coverPage"
 msgstr "Seksjons forsidebilde"
 
+#, fuzzy
 msgid "plugins.themes.immersion.colorPickInstructions"
 msgstr ""
 "Velg en farge for en seksjon som skal vises i tidsskriftets front-end. Må "

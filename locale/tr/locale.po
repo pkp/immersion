@@ -67,9 +67,6 @@ msgstr "Tüm sayıyı gör"
 msgid "plugins.themes.immersion.about.journal"
 msgstr "Dergi hakkında"
 
-msgid "plugins.themes.immersion.adminMenu"
-msgstr "Admin menü"
-
 msgid "plugins.themes.immersion.language.toggle"
 msgstr "Dili değiştir. Mevcut dil:"
 
@@ -85,6 +82,7 @@ msgstr "Sayı açıklaması"
 msgid "plugins.themes.immersion.issue.published"
 msgstr "Yayınlanan"
 
+#, fuzzy
 msgid "editor.issues.sectionArea"
 msgstr "Sayı bölümü için seçenekler"
 
@@ -94,6 +92,7 @@ msgstr "Derginin ana sayfasındaki Duyurular bölüm rengi"
 msgid "plugins.themes.immersion.section.coverPage"
 msgstr "Bölüm Kapak Resmi"
 
+#, fuzzy
 msgid "plugins.themes.immersion.colorPickInstructions"
 msgstr ""
 "Derginin arayüzünde görüntülenecek bir bölüm için bir renk seçin. Geçerli "

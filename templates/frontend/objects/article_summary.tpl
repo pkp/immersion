@@ -49,6 +49,11 @@
 				</a>
 			</h4>
 
+			{* Journal name in site-wide search results *}
+			{if !$currentContext && $journal}
+				<p class="article__meta">{$journal->getLocalizedName()|escape}</p>
+			{/if}
+
 			{if !$hideGalleys}
 				<ul class="article__btn-group">
 					{foreach from=$article->getGalleys() item=galley}

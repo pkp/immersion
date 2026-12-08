@@ -71,9 +71,6 @@ msgstr "Преглед на целия брой"
 msgid "plugins.themes.immersion.about.journal"
 msgstr "Относно списанието"
 
-msgid "plugins.themes.immersion.adminMenu"
-msgstr "Административно меню"
-
 msgid "plugins.themes.immersion.language.toggle"
 msgstr "Смяна на езика. Текущият език е:"
 
@@ -89,6 +86,7 @@ msgstr "Описание на броя"
 msgid "plugins.themes.immersion.issue.published"
 msgstr "Публикуван"
 
+#, fuzzy
 msgid "editor.issues.sectionArea"
 msgstr "Опции за секциите на броя"
 
@@ -98,6 +96,7 @@ msgstr "Цвят на раздела за съобщения на начална
 msgid "plugins.themes.immersion.section.coverPage"
 msgstr "Изображение на корицата на раздела"
 
+#, fuzzy
 msgid "plugins.themes.immersion.colorPickInstructions"
 msgstr ""
 "Изберете цвят за раздел, който да се показва на публичната част на "

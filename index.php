@@ -12,6 +12,6 @@
  *
  */
 
-require_once('ImmersionThemePlugin.inc.php');
+require_once('ImmersionThemePlugin.php');
 
 return new ImmersionThemePlugin();
