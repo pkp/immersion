@@ -90,7 +90,9 @@
 						{if $issueDescriptionText|count_characters:true <= $stringLenght || $requestedPage == 'issue'}
 							{$issueDescription}
 						{else}
-							{$issueDescriptionText|truncate:$stringLenght:''|escape}
+							{* Cut at $stringLenght characters, going back to a space only if there's one in the last 50 characters (e.g. not in Chinese or Japanese text) *}
+							{assign var=issueDescriptionShort value=$issueDescriptionText|String_substr:0:($stringLenght+1)|regex_replace:'/\s+\S{0,50}$/u':''|String_substr:0:$stringLenght}
+							{$issueDescriptionShort|escape}
 							<span class="ellipsis">...</span>
 							<a class="full-issue__link"
 							   href="{url router=PKP\core\PKPApplication::ROUTE_PAGE op="view" page="issue" path=$issue->getBestIssueId()}">{translate key="plugins.themes.immersion.issue.fullIssueLink"}</a>
