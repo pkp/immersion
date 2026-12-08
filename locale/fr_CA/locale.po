@@ -70,9 +70,6 @@ msgstr "Afficher le numéro complet"
 msgid "plugins.themes.immersion.about.journal"
 msgstr "À propos de la revue"
 
-msgid "plugins.themes.immersion.adminMenu"
-msgstr "Menu d'administration"
-
 msgid "plugins.themes.immersion.language.toggle"
 msgstr "Changer de langue. La langue actuelle est :"
 
@@ -88,12 +85,14 @@ msgstr "Description du numéro"
 msgid "plugins.themes.immersion.issue.published"
 msgstr "Publié-e"
 
+#, fuzzy
 msgid "editor.issues.sectionArea"
 msgstr "Options pour les rubriques des numéros"
 
 msgid "plugins.themes.immersion.announcements.colorPick"
 msgstr "Couleur de la section « annonces » de la page d'accueil"
 
+#, fuzzy
 msgid "plugins.themes.immersion.colorPickInstructions"
 msgstr ""
 "Choisir la couleur de la rubrique à afficher au niveau de l'interface "

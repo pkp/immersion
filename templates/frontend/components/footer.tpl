@@ -35,8 +35,8 @@
 	</div>
 </footer>
 
-{* Login modal *}
-{if $requestedOp|escape != "register"}
+{* Login modal; not used when login requires a captcha, as the modal can't show one *}
+{if $requestedOp|escape != "register" && !$isLoginCaptchaEnabled}
 	<div id="loginModal" class="modal fade" tabindex="-1" role="dialog">
 		<div class="modal-dialog" role="document">
 			<div class="modal-content">

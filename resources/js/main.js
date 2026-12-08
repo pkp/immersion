@@ -41,7 +41,11 @@
 
 (function () {
 	
-	// Open login modal when nav menu links clicked
+	// Open login modal when nav menu links clicked. Without the modal (e.g. on
+	// the register page, or when login requires a captcha) the link opens the login page.
+	if (!document.getElementById('loginModal')) {
+		return;
+	}
 	document.querySelectorAll('.nmi_type_user_login').forEach((userLogin) => {
 		userLogin.addEventListener('click', function (event) {
 			event.preventDefault();

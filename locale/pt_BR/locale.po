@@ -26,6 +26,7 @@ msgstr ""
 msgid "plugins.themes.immersion.colorPick"
 msgstr "Escolha uma cor"
 
+#, fuzzy
 msgid "plugins.themes.immersion.colorPickInstructions"
 msgstr "Selecione uma cor para a seção a ser exibida na revista. Deve ser um código HEX HTML válido (ex.: #ffff00 para amarelo)."
 
@@ -35,6 +36,7 @@ msgstr "Imagem de capa da seção"
 msgid "plugins.themes.immersion.announcements.colorPick"
 msgstr "Cor da seção de Notícias na home da revista"
 
+#, fuzzy
 msgid "editor.issues.sectionArea"
 msgstr "Opções para as seções da edição"
 
@@ -52,9 +54,6 @@ msgstr "Menu principal"
 
 msgid "plugins.themes.immersion.language.toggle"
 msgstr "Alterar o idioma. O idioma atual é:"
-
-msgid "plugins.themes.immersion.adminMenu"
-msgstr "Menu Administrativo"
 
 msgid "plugins.themes.immersion.about.journal"
 msgstr "Sobre a revista"

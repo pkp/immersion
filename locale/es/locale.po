@@ -28,6 +28,7 @@ msgstr ""
 msgid "plugins.themes.immersion.colorPick"
 msgstr "Selector de color"
 
+#, fuzzy
 msgid "plugins.themes.immersion.colorPickInstructions"
 msgstr "Elija un color para la sección a mostrar en la parte frontal de la revista. Debe ser un código hexadecimal HTML válido (ej.:, #ffff00 para amarillo)."
 
@@ -37,6 +38,7 @@ msgstr "Imagen de portada de la sección"
 msgid "plugins.themes.immersion.annoucements.colorPick"
 msgstr "Color de la sección de anuncios en la página principal de la revista."
 
+#, fuzzy
 msgid "editor.issues.sectionArea"
 msgstr "Opciones para las secciones de las publicaciones"
 
@@ -54,9 +56,6 @@ msgstr "Menú principal"
 
 msgid "plugins.themes.immersion.language.toggle"
 msgstr "Cambiar el idioma. El idioma actual es:"
-
-msgid "plugins.themes.immersion.adminMenu"
-msgstr "Menú de administración"
 
 msgid "plugins.themes.immersion.issue.fullIssueLink"
 msgstr "Ver el número completo"
