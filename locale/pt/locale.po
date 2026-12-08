@@ -23,6 +23,7 @@ msgstr ""
 msgid "plugins.themes.immersion.colorPick"
 msgstr "Escolha uma Cor"
 
+#, fuzzy
 msgid "plugins.themes.immersion.colorPickInstructions"
 msgstr ""
 "Escolha uma cor para uma secção que ficará disponível na página da revista. "
@@ -34,6 +35,7 @@ msgstr "Imagem da Capa da Secção"
 msgid "plugins.themes.immersion.announcements.colorPick"
 msgstr "Cor da secção das Notíficas na página de início da revista"
 
+#, fuzzy
 msgid "editor.issues.sectionArea"
 msgstr "Opções para secções da edição"
 

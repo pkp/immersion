@@ -213,10 +213,15 @@ class ImmersionThemePlugin extends ThemePlugin
 
         // pkp/pkp-lib#11974
         if (is_array($immersionSectionColors)) foreach ($immersionSectionColors as $sectionId => $sectionColor) {
-            if (!preg_match('/^#[0-9a-fA-F]{1,6}$/', $sectionColor)) unset($immersionSectionColors[$sectionId]);
+            if (!is_string($sectionColor) || !preg_match('/^#[0-9a-fA-F]{1,6}$/', $sectionColor)) unset($immersionSectionColors[$sectionId]);
         }
 
         if (empty($immersionSectionColors)) return false; // Section background colors aren't set
+
+        // No articles are listed, e.g. when the journal's publishing mode is "none"
+        if (!is_array($publishedSubmissionsInSection)) {
+            return false;
+        }
 
         $sections = Repo::section()->getByIssueId($issue->getId()); /** @var \Illuminate\Support\LazyCollection $sections */
         $lastSectionColor = null;
@@ -235,12 +240,13 @@ class ImmersionThemePlugin extends ThemePlugin
             foreach ($sections as $section) { /** @var \APP\section\Section $section */
                 if ($section->getId() == $sectionId) {
                     // Set section and its background color
+                    $sectionColor = $immersionSectionColors[$sectionId] ?? null;
                     $publishedSubmissionsInSection[$sectionId]['section'] = $section;
-                    $publishedSubmissionsInSection[$sectionId]['sectionColor'] = $immersionSectionColors[$sectionId];
+                    $publishedSubmissionsInSection[$sectionId]['sectionColor'] = $sectionColor;
 
                     // Check if section background color is dark
                     $isSectionDark = false;
-                    if ($immersionSectionColors[$sectionId] && $this->isColourDark($immersionSectionColors[$sectionId])) {
+                    if ($sectionColor && $this->isColourDark($sectionColor)) {
                         $isSectionDark = true;
                     }
                     $publishedSubmissionsInSection[$sectionId]['isSectionDark'] = $isSectionDark;
@@ -251,8 +257,8 @@ class ImmersionThemePlugin extends ThemePlugin
                     }
 
                     // Need only the color of the last section that contains articles
-                    if ($publishedSubmissionsInSection[$sectionId]['articles'] && $immersionSectionColors[$sectionId]) {
-                        $lastSectionColor = $immersionSectionColors[$sectionId];
+                    if (!empty($publishedSubmissionsInSection[$sectionId]['articles']) && $sectionColor) {
+                        $lastSectionColor = $sectionColor;
                     }
                 }
             }
@@ -419,6 +425,10 @@ class ImmersionThemePlugin extends ThemePlugin
     /**$$
      * Read user input from additional fields in the issue editing form
      *
+     * A section's color is only saved when its "use a background color"
+     * checkbox is checked, because a color input can't be left empty.
+     * Section colors that are not valid hex colors are discarded.
+     *
      * @param $hookName string `issueform::readUserVars`
      * @parram $args array [
      * @option IssueForm
@@ -430,7 +440,18 @@ class ImmersionThemePlugin extends ThemePlugin
         $issueForm =& $args[0];
         $request = $this->getRequest();
 
-        $issueForm->setData('immersionSectionColor', $request->getUserVar('immersionSectionColor'));
+        $immersionSectionColors = [];
+        $enabledSectionColors = (array) $request->getUserVar('immersionSectionColorEnabled');
+        foreach ((array) $request->getUserVar('immersionSectionColor') as $sectionId => $sectionColor) {
+            if (empty($enabledSectionColors[$sectionId])) {
+                continue;
+            }
+            if (is_string($sectionColor) && preg_match('/^#[0-9a-fA-F]{1,6}$/', $sectionColor)) { // pkp/pkp-lib#11974
+                $immersionSectionColors[(int) $sectionId] = $sectionColor;
+            }
+        }
+
+        $issueForm->setData('immersionSectionColor', $immersionSectionColors);
     }
 
     /**
@@ -446,7 +467,7 @@ class ImmersionThemePlugin extends ThemePlugin
     public function executeIssueFormFields($hookName, $args)
     {
         $issueForm = $args[0];
-        $issue = $args[1];
+        $issue = $issueForm->issue;
 
         // The issueform::execute hook fires twice, once at the start of the
         // method when no issue exists. Only update the object during the
@@ -514,6 +535,10 @@ class ImmersionThemePlugin extends ThemePlugin
         $issue = $templateMgr->getTemplateVars('issue');
         if ($issue && $issue->getData('immersionSectionColor')) {
             foreach ($issue->getData('immersionSectionColor') as $sectionIndex => $sectionColor) {
+                    if (!is_string($sectionColor) || !preg_match('/^#[0-9a-fA-F]{1,6}$/', $sectionColor)) { // pkp/pkp-lib#11974
+                        continue;
+                    }
+                    $sectionIndex = (int) $sectionIndex;
                     $cssOutput .= ".article__abstract-fadeout-{$sectionIndex}::after {\n";
                     $cssOutput .= "  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, {$sectionColor} 100%);\n";
                     $cssOutput .= "}\n\n";

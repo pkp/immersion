@@ -21,7 +21,7 @@ msgid "plugins.themes.immersion.colorPick"
 msgstr "Color Picker"
 
 msgid "plugins.themes.immersion.colorPickInstructions"
-msgstr "Pick a color for a section to display on the journal's front-end. Must be valid HTML hex code (e.g., #ffff00 for yellow)."
+msgstr "Select a section to give it a background colour on the journal's website, then pick the colour. Sections that aren't selected have no background colour."
 
 msgid "plugins.themes.immersion.section.coverPage"
 msgstr "Section Cover Image"
@@ -30,7 +30,7 @@ msgid "plugins.themes.immersion.announcements.colorPick"
 msgstr "Announcements section colour on the journal's home page"
 
 msgid "editor.issues.sectionArea"
-msgstr "Options for issue's sections"
+msgstr "Section Colours"
 
 msgid "plugins.themes.immersion.issue.published"
 msgstr "Published"

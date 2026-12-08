@@ -98,6 +98,7 @@ msgstr "Опис на бројот"
 msgid "plugins.themes.immersion.issue.published"
 msgstr "Објавено"
 
+#, fuzzy
 msgid "editor.issues.sectionArea"
 msgstr "Опции за секции на бројот"
 
@@ -107,6 +108,7 @@ msgstr "Боја за најава на секцијата во насловна
 msgid "plugins.themes.immersion.section.coverPage"
 msgstr "Слика за секцијата"
 
+#, fuzzy
 msgid "plugins.themes.immersion.colorPickInstructions"
 msgstr ""
 "Избери боја за секцијата за да се прикаже во списанието. Мора да биде HTML "

@@ -83,6 +83,7 @@ msgstr "Deskripsi Terbitan"
 msgid "plugins.themes.immersion.issue.published"
 msgstr "Telah Terbit"
 
+#, fuzzy
 msgid "editor.issues.sectionArea"
 msgstr "Opsi pada seksi terbitan"
 
@@ -92,6 +93,7 @@ msgstr "Warna bagian pengumuman pada halaman beranda jurnal"
 msgid "plugins.themes.immersion.section.coverPage"
 msgstr "Bagian Gambah Sampul"
 
+#, fuzzy
 msgid "plugins.themes.immersion.colorPickInstructions"
 msgstr ""
 "Pilihlah warna seksi untuk ditampilkan pada halaman jurnal. Kode hex HTML "
