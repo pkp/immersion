@@ -86,6 +86,7 @@ msgstr "Descrición do número"
 msgid "plugins.themes.immersion.issue.published"
 msgstr "Publicado"
 
+#, fuzzy
 msgid "editor.issues.sectionArea"
 msgstr "Opcións para as seccións do número"
 
@@ -95,6 +96,7 @@ msgstr "Cor da sección de anuncios na páxina de inicio da publicación"
 msgid "plugins.themes.immersion.section.coverPage"
 msgstr "Imaxe da portada da sección"
 
+#, fuzzy
 msgid "plugins.themes.immersion.colorPickInstructions"
 msgstr ""
 "Escolle unha cor para que unha sección se mostre na portada da publicación. "

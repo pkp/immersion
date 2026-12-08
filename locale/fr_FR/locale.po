@@ -24,6 +24,7 @@ msgstr "Un thème pour OJS 3.1.1+ qui met l'accent sur une expérience de lectur
 msgid "plugins.themes.immersion.colorPick"
 msgstr "Selecteur de couleur"
 
+#, fuzzy
 msgid "plugins.themes.immersion.colorPickInstructions"
 msgstr "Choisissez une couleur pour une section à afficher sur le front-end. Doit être un code hexadécimal HTML valide (par exemple, # ffff00 pour le jaune)."
 
@@ -33,6 +34,7 @@ msgstr "Image de couverture de la section"
 msgid "plugins.themes.immersion.announcements.colorPick"
 msgstr "Couleur de la section annonce de la page d'accueil"
 
+#, fuzzy
 msgid "editor.issues.sectionArea"
 msgstr "Options pour les sections des numéros"
 

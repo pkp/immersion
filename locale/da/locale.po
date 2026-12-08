@@ -19,6 +19,7 @@ msgstr "Farvevælger"
 msgid "plugins.themes.immersion.announcements.colorPick"
 msgstr "Meddelelser-sektionens farve på tidsskriftets hjemmeside"
 
+#, fuzzy
 msgid "editor.issues.sectionArea"
 msgstr "Valgmuligheder for nummerets sektioner"
 
@@ -105,6 +106,7 @@ msgstr ""
 msgid "plugins.themes.immersion.language.toggle"
 msgstr "Skift sprog. Nuværende sprog er:"
 
+#, fuzzy
 msgid "plugins.themes.immersion.colorPickInstructions"
 msgstr ""
 "Vælg en farve til en sektion, der vises på tidsskriftets front-end. Skal "

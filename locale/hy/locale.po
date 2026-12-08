@@ -85,6 +85,7 @@ msgstr "Թողարկման նկարագրություն"
 msgid "plugins.themes.immersion.issue.published"
 msgstr "Հրատարակված"
 
+#, fuzzy
 msgid "editor.issues.sectionArea"
 msgstr "Թողարկման բաժնի ընտրանքներ"
 
@@ -94,6 +95,7 @@ msgstr "Հայտարարությունների բաժնի գույնը ամսա�
 msgid "plugins.themes.immersion.section.coverPage"
 msgstr "Բաժնի շապիկի պատկեր"
 
+#, fuzzy
 msgid "plugins.themes.immersion.colorPickInstructions"
 msgstr ""
 "Ընտրեք գույն մի հատվածի համար, որը կցուցադրվի ամսագրի ճակատային մասում: Պետք "

@@ -35,6 +35,7 @@ msgstr ""
 msgid "plugins.themes.immersion.colorPick"
 msgstr "მორგებული ფერის არჩევა"
 
+#, fuzzy
 msgid "plugins.themes.immersion.colorPickInstructions"
 msgstr ""
 "შეარჩიეთ ფერი სექციისთვის, რომლითაც გამოისახება ჟურნალის წინა ბოლოში. უნდა "
@@ -46,6 +47,7 @@ msgstr "განყოფილების გარეკანის სუ�
 msgid "plugins.themes.immersion.announcements.colorPick"
 msgstr "განცხადების განყოფილების ფერი ჟურნალის მთავარ გვერდზე"
 
+#, fuzzy
 msgid "editor.issues.sectionArea"
 msgstr "საკითხის განყოფილებების პარამეტრები"
 

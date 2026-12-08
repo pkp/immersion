@@ -84,6 +84,7 @@ msgstr "Opis številke"
 msgid "plugins.themes.immersion.issue.published"
 msgstr "Objavljeno"
 
+#, fuzzy
 msgid "editor.issues.sectionArea"
 msgstr "Možnosti za rubrike revije"
 
@@ -93,6 +94,7 @@ msgstr "Barva za razdelek z obvestili na naslovni strani revije"
 msgid "plugins.themes.immersion.section.coverPage"
 msgstr "Naslovna slika rubrike"
 
+#, fuzzy
 msgid "plugins.themes.immersion.colorPickInstructions"
 msgstr ""
 "Izberite barvo za razdelek na prvi strani revije. Biti mora veljavna HTML "

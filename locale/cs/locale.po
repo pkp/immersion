@@ -87,6 +87,7 @@ msgstr "Popis vydání"
 msgid "plugins.themes.immersion.issue.published"
 msgstr "Publikováno"
 
+#, fuzzy
 msgid "editor.issues.sectionArea"
 msgstr "Možnosti sekcí čísla"
 
@@ -96,6 +97,7 @@ msgstr "Barva sekce Oznámení na domovské stránce časopisu"
 msgid "plugins.themes.immersion.section.coverPage"
 msgstr "Obrázek na titulní straně oddílu"
 
+#, fuzzy
 msgid "plugins.themes.immersion.colorPickInstructions"
 msgstr ""
 "Vyberte barvu pro oddíl, který se má zobrazit na úvodní straně časopisu. "

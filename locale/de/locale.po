@@ -24,6 +24,7 @@ msgstr "Ein Theme für OJS 3.1.1+, das einen Schwerpunkt auf immersives Lesen le
 msgid "plugins.themes.immersion.colorPick"
 msgstr "Farbwähler"
 
+#, fuzzy
 msgid "plugins.themes.immersion.colorPickInstructions"
 msgstr "Wählen Sie eine Farbe für eine Rubrik, die im Frontend der Zeitschrift angezeigt wird. Sie müssen einen gültigen HTML-Hexcode angeben (z.B. #ffff00 für gelb)."
 
@@ -33,6 +34,7 @@ msgstr "Titelbild einer Rubrik"
 msgid "plugins.themes.immersion.announcements.colorPick"
 msgstr "Rubrikenfarbe für Ankündigungen auf der Homepage der Zeitschrift"
 
+#, fuzzy
 msgid "editor.issues.sectionArea"
 msgstr "Optionen für Rubriken der Ausgabe"
 

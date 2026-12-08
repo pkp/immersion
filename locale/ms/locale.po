@@ -86,6 +86,7 @@ msgstr "Butiran isu"
 msgid "plugins.themes.immersion.issue.published"
 msgstr "Diterbitkan"
 
+#, fuzzy
 msgid "editor.issues.sectionArea"
 msgstr "Pilihan untuk bahagian terbitan"
 
@@ -95,6 +96,7 @@ msgstr "Warna bahagian pengumuman di laman utama jurnal"
 msgid "plugins.themes.immersion.section.coverPage"
 msgstr "Gambar muka depan bahagian"
 
+#, fuzzy
 msgid "plugins.themes.immersion.colorPickInstructions"
 msgstr ""
 "Pilih warna untuk bahagian untuk dipaparkan pada bahagian hadapan jurnal. "

@@ -88,6 +88,7 @@ msgstr "Descripció del número"
 msgid "plugins.themes.immersion.issue.published"
 msgstr "Publicat"
 
+#, fuzzy
 msgid "editor.issues.sectionArea"
 msgstr "Opcions per a les seccions de la revista"
 
@@ -97,6 +98,7 @@ msgstr "Color de la secció d'avisos de la pàgina d'inici de la revista"
 msgid "plugins.themes.immersion.section.coverPage"
 msgstr "Imatge de portada de la secció"
 
+#, fuzzy
 msgid "plugins.themes.immersion.colorPickInstructions"
 msgstr ""
 "Escolliu un color de secció per mostrar-lo a la interfície d'usuari de la "

@@ -19,6 +19,7 @@ msgstr "Jan Feb Mar Apr Maj Jun Jul Avg Sep Okt Nov Dec"
 msgid "plugins.themes.immersion.colorPick"
 msgstr "Birač boja"
 
+#, fuzzy
 msgid "plugins.themes.immersion.colorPickInstructions"
 msgstr ""
 "Izaberite boju za odeljak koji će se prikazati na prednjoj strani časopisa. "
@@ -116,6 +117,7 @@ msgstr "Naslovna slika odeljka"
 msgid "plugins.themes.immersion.announcements.colorPick"
 msgstr "Boja odeljka za najave na početnoj stranici časopisa"
 
+#, fuzzy
 msgid "editor.issues.sectionArea"
 msgstr "Opcije za sekcije problema"
 
