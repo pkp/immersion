@@ -26,16 +26,27 @@
         padding: 4rem;
     }
 
-    .close {
+    .btn-close {
         position: absolute;
         top: 0.5rem;
         right: 0.8rem;
     }
 }
 
-.modal-content .close {
+.modal-content .btn-close {
     text-shadow: none;
     opacity: 1;
+}
+
+// Keep a close button that isn't in a modal header on the right on narrow screens
+.modal-content > .btn-close {
+    align-self: flex-end;
+}
+
+@media (max-width: 991.98px) {
+    .modal-content > .btn-close {
+        margin: 0.5rem 0.5rem 0 0;
+    }
 }
 
 .modal-content a {
