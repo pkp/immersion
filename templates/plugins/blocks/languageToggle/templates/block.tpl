@@ -1,5 +1,5 @@
 {**
- * plugins/blocks/languageToggle/block.tpl
+ * plugins/blocks/languageToggle/templates/block.tpl
  *
  * Copyright (c) 2014-2025 Simon Fraser University
  * Copyright (c) 2003-2025 John Willinsky
