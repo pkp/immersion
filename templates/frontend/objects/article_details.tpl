@@ -77,9 +77,8 @@
 				{capture assign="submissionUrl"}{url page="dashboard" op="editorial" workflowSubmissionId=$article->getId()}{/capture}
 				{translate key="submission.viewingPreview" url=$submissionUrl}
 			</div>
-		{/if}
     	{* Notification that this is an old version *}
-		{if $currentPublication->getId() !== $publication->getId()}
+		{elseif $currentPublication->getId() !== $publication->getId()}
 		<div class="article-page__alert" role="alert">
 			{capture assign="latestVersionUrl"}{url page="article" op="view" path=$article->getBestId()}{/capture}
 			{translate key="submission.outdatedVersion"
@@ -114,7 +113,9 @@
 						{strip}
 							<li class="authors-string__item">
 								{capture}
-									{if count($authorString->getAffiliations()) > 0 || $authorString->getLocalizedBiography()}
+									{* Link to the author's details when there's something to show, including the contributor role *}
+									{assign var=authorStringUserGroup value=$userGroupsById[$authorString->getData('userGroupId')]}
+									{if count($authorString->getAffiliations()) > 0 || $authorString->getLocalizedBiography() || $authorStringUserGroup->showTitle}
 										{assign var=authorInfo value=true}
 									{else}
 										{assign var=authorInfo value=false}
@@ -455,8 +456,8 @@
 				{/if}
 			{/if}
 
-			{* License terms modal. Show only if license is absent *}
-			{if $licenseTerms && !$licenseUrl}
+			{* License terms modal *}
+			{if $licenseTerms}
 				<button type="button" class="btn btn-secondary copyright-notice__modal" data-bs-toggle="modal" data-bs-target="#copyrightModal">
 					{translate key="about.copyrightNotice"}
 				</button>
