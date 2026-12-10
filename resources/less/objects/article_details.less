@@ -44,6 +44,7 @@
 
 .article-sidebar {
 	padding-top: 5vh;
+	padding-bottom: 5vh;
 }
 
 .article-page__versions {
@@ -196,6 +197,11 @@ ol.references {
 
 	& > a:after {
 		display: none;
+	}
+
+	// Space between the licence and the copyright notice button
+	& > * + .copyright-notice__modal {
+		margin-top: 1rem;
 	}
 }
 

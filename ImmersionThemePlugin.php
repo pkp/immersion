@@ -218,7 +218,7 @@ class ImmersionThemePlugin extends ThemePlugin
 
         // pkp/pkp-lib#11974
         foreach ($immersionSectionColors as $sectionId => $sectionColor) {
-            if (!is_string($sectionColor) || !preg_match('/^#[0-9a-fA-F]{1,6}$/', $sectionColor)) unset($immersionSectionColors[$sectionId]);
+            if (!is_string($sectionColor) || !preg_match('/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/', $sectionColor)) unset($immersionSectionColors[$sectionId]);
         }
 
         // No articles are listed, e.g. when the journal's publishing mode is "none"
@@ -298,7 +298,7 @@ class ImmersionThemePlugin extends ThemePlugin
         // Announcements on index journal page
         $announcementsIntro = $journal->getLocalizedData('announcementsIntroduction');
         $immersionAnnouncementsColor = $this->getOption('immersionAnnouncementsColor');
-        if (!preg_match('/^#[0-9a-fA-F]{1,6}$/', $immersionAnnouncementsColor)) $immersionAnnouncementsColor = null; // pkp/pkp-lib#11974
+        if (!is_string($immersionAnnouncementsColor) || !preg_match('/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/', $immersionAnnouncementsColor)) $immersionAnnouncementsColor = null; // pkp/pkp-lib#11974
 
         $isAnnouncementDark = false;
         if ($immersionAnnouncementsColor && $this->isColourDark($immersionAnnouncementsColor)) {
@@ -377,7 +377,7 @@ class ImmersionThemePlugin extends ThemePlugin
         }
 
         $journalDescriptionColour = $this->getOption('journalDescriptionColour');
-        if (!preg_match('/^#[0-9a-fA-F]{1,6}$/', $journalDescriptionColour)) $journalDescriptionColour = null; // pkp/pkp-lib#11974
+        if (!is_string($journalDescriptionColour) || !preg_match('/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/', $journalDescriptionColour)) $journalDescriptionColour = null; // pkp/pkp-lib#11974
         $isJournalDescriptionDark = false;
         if ($journalDescriptionColour && $this->isColourDark($journalDescriptionColour)) {
             $isJournalDescriptionDark = true;
@@ -455,7 +455,7 @@ class ImmersionThemePlugin extends ThemePlugin
             if (empty($enabledSectionColors[$sectionId])) {
                 continue;
             }
-            if (is_string($sectionColor) && preg_match('/^#[0-9a-fA-F]{1,6}$/', $sectionColor)) { // pkp/pkp-lib#11974
+            if (is_string($sectionColor) && preg_match('/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/', $sectionColor)) { // pkp/pkp-lib#11974
                 $immersionSectionColors[(int) $sectionId] = $sectionColor;
             }
         }
@@ -548,7 +548,7 @@ class ImmersionThemePlugin extends ThemePlugin
         $issue = $templateMgr->getTemplateVars('issue');
         if ($issue && $issue->getData('immersionSectionColor')) {
             foreach ($issue->getData('immersionSectionColor') as $sectionIndex => $sectionColor) {
-                    if (!is_string($sectionColor) || !preg_match('/^#[0-9a-fA-F]{1,6}$/', $sectionColor)) { // pkp/pkp-lib#11974
+                    if (!is_string($sectionColor) || !preg_match('/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/', $sectionColor)) { // pkp/pkp-lib#11974
                         continue;
                     }
                     $sectionIndex = (int) $sectionIndex;
