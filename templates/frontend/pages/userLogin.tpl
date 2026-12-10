@@ -37,7 +37,7 @@
 					</div>
 				{/if}
 
-				<input type="hidden" name="source" value="{$source|strip_unsafe_html|escape}"/>
+				<input type="hidden" name="source" value="{$source|default:""|escape}"/>
 
 				<fieldset class="fields">
 					<div class="form-group username">
