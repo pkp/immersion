@@ -40,10 +40,8 @@
 	<div id="loginModal" class="modal fade" tabindex="-1" role="dialog">
 		<div class="modal-dialog" role="document">
 			<div class="modal-content">
+				<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="{translate|escape key="common.close"}"></button>
 				<div class="modal-body">
-					<button type="button" class="close" data-bs-dismiss="modal" aria-label="{translate|escape key="common.close"}">
-						<span aria-hidden="true">&times;</span>
-					</button>
 					{include file="frontend/components/loginForm.tpl" formType = "loginModal"}
 				</div>
 			</div>
