@@ -194,9 +194,7 @@
 								     role="dialog">
 									<div class="modal-dialog" role="document">
 										<div class="modal-content">
-											<button type="button" class="close" data-bs-dismiss="modal" aria-label="{translate|escape key="common.close"}">
-												<span aria-hidden="true">&times;</span>
-											</button>
+											<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="{translate|escape key="common.close"}"></button>
 											<div class="modal-body">
 												<h2 class="visually-hidden">{translate key="submission.authorBiography"}</h2>
 												{$author->getLocalizedBiography()|strip_unsafe_html}
@@ -468,9 +466,7 @@
 							<div class="modal-header">
 								<h5 class="modal-title"
 								    id="copyrightModalTitle">{translate key="about.copyrightNotice"}</h5>
-								<button type="button" class="close" data-bs-dismiss="modal" aria-label="{translate|escape key="common.close"}">
-									<span aria-hidden="true">&times;</span>
-								</button>
+								<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="{translate|escape key="common.close"}"></button>
 							</div>
 							<div class="modal-body">
 								{$licenseTerms|strip_unsafe_html}
