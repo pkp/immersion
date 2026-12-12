@@ -218,7 +218,12 @@ class ImmersionThemePlugin extends ThemePlugin
 
         // pkp/pkp-lib#11974
         foreach ($immersionSectionColors as $sectionId => $sectionColor) {
-            if (!is_string($sectionColor) || !preg_match('/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/', $sectionColor)) unset($immersionSectionColors[$sectionId]);
+            $sectionColor = $this->getSixDigitColour($sectionColor);
+            if ($sectionColor === null) {
+                unset($immersionSectionColors[$sectionId]);
+            } else {
+                $immersionSectionColors[$sectionId] = $sectionColor;
+            }
         }
 
         // No articles are listed, e.g. when the journal's publishing mode is "none"
@@ -297,8 +302,7 @@ class ImmersionThemePlugin extends ThemePlugin
 
         // Announcements on index journal page
         $announcementsIntro = $journal->getLocalizedData('announcementsIntroduction');
-        $immersionAnnouncementsColor = $this->getOption('immersionAnnouncementsColor');
-        if (!is_string($immersionAnnouncementsColor) || !preg_match('/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/', $immersionAnnouncementsColor)) $immersionAnnouncementsColor = null; // pkp/pkp-lib#11974
+        $immersionAnnouncementsColor = $this->getSixDigitColour($this->getOption('immersionAnnouncementsColor')); // pkp/pkp-lib#11974
 
         $isAnnouncementDark = false;
         if ($immersionAnnouncementsColor && $this->isColourDark($immersionAnnouncementsColor)) {
@@ -376,8 +380,7 @@ class ImmersionThemePlugin extends ThemePlugin
             return false;
         }
 
-        $journalDescriptionColour = $this->getOption('journalDescriptionColour');
-        if (!is_string($journalDescriptionColour) || !preg_match('/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/', $journalDescriptionColour)) $journalDescriptionColour = null; // pkp/pkp-lib#11974
+        $journalDescriptionColour = $this->getSixDigitColour($this->getOption('journalDescriptionColour')); // pkp/pkp-lib#11974
         $isJournalDescriptionDark = false;
         if ($journalDescriptionColour && $this->isColourDark($journalDescriptionColour)) {
             $isJournalDescriptionDark = true;
@@ -455,7 +458,8 @@ class ImmersionThemePlugin extends ThemePlugin
             if (empty($enabledSectionColors[$sectionId])) {
                 continue;
             }
-            if (is_string($sectionColor) && preg_match('/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/', $sectionColor)) { // pkp/pkp-lib#11974
+            $sectionColor = $this->getSixDigitColour($sectionColor); // pkp/pkp-lib#11974
+            if ($sectionColor !== null) {
                 $immersionSectionColors[(int) $sectionId] = $sectionColor;
             }
         }
@@ -548,7 +552,8 @@ class ImmersionThemePlugin extends ThemePlugin
         $issue = $templateMgr->getTemplateVars('issue');
         if ($issue && $issue->getData('immersionSectionColor')) {
             foreach ($issue->getData('immersionSectionColor') as $sectionIndex => $sectionColor) {
-                    if (!is_string($sectionColor) || !preg_match('/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/', $sectionColor)) { // pkp/pkp-lib#11974
+                    $sectionColor = $this->getSixDigitColour($sectionColor); // pkp/pkp-lib#11974
+                    if ($sectionColor === null) {
                         continue;
                     }
                     $sectionIndex = (int) $sectionIndex;
@@ -567,5 +572,21 @@ class ImmersionThemePlugin extends ThemePlugin
                 ]
             );
         }
+    }
+
+    /**
+     * Get a hex colour in its six-digit form, expanding a three-digit one
+     * (#fff to #ffffff), as isColourDark() only reads six digits
+     *
+     * @return ?string The colour, or null if it isn't a three- or six-digit hex colour
+     */
+    private function getSixDigitColour(mixed $colour): ?string
+    {
+        if (!is_string($colour) || !preg_match('/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/D', $colour)) {
+            return null;
+        }
+        return strlen($colour) === 4
+            ? '#' . $colour[1] . $colour[1] . $colour[2] . $colour[2] . $colour[3] . $colour[3]
+            : $colour;
     }
 }
