@@ -421,6 +421,12 @@
 		</ul>
 	{/if}
 
+	{* Article number *}
+	{if $publication->getData('articleNumber')}
+		<h2 class="article-side__title">{translate key="submission.articleNumber"}</h2>
+		<p>{$publication->getData('articleNumber')|escape}</p>
+	{/if}
+
 	{* Data Availability Statement *}
 	{assign 'dataAvailability' $publication->getLocalizedData('dataAvailability')}
 	{if $dataAvailability}
