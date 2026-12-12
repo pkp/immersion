@@ -152,6 +152,9 @@ class ImmersionThemePlugin extends ThemePlugin
             'Templates::Editor::Issues::IssueData::AdditionalMetadata',
             [$this, 'callbackTemplateIssueForm']
         );
+
+        // Give the Vue components on the article page the theme's button and form styles
+        Hook::add('TemplateManager::display', [$this, 'addVueComponentStyles']);
     }
 
     /**
@@ -588,5 +591,26 @@ class ImmersionThemePlugin extends ThemePlugin
         return strlen($colour) === 4
             ? '#' . $colour[1] . $colour[1] . $colour[2] . $colour[2] . $colour[3] . $colour[3]
             : $colour;
+    }
+
+    /**
+     * Give the Vue components on the article page the theme's button and form styles
+     *
+     * @param string $hookName TemplateManager::display
+     * @param array $args [TemplateManager, string $template, ?string $output]
+     */
+    public function addVueComponentStyles(string $hookName, array $args): bool
+    {
+        if ($args[1] === 'frontend/pages/article.tpl') {
+            $args[0]->addVueComponentStyles([
+                'PkpCommentsNewSubmit' => ['root' => 'btn btn-primary mt-2'],
+                'PkpCommentsNewInput' => ['PkpTextarea' => ['element' => 'form-control', 'label' => 'visually-hidden']],
+                'PkpCommentsLogInto' => ['root' => 'btn btn-primary'],
+                'PkpCommentsShowMore' => ['root' => 'btn btn-primary'],
+                'PkpCommentReportDialogReasonInput' => ['PkpTextarea' => ['element' => 'form-control']],
+                'PkpDialog' => ['PkpButton' => ['root' => 'btn btn-secondary']],
+            ]);
+        }
+        return Hook::CONTINUE;
     }
 }

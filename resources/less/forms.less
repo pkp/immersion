@@ -83,6 +83,14 @@ select {
 	color:@secondary-color;
 }
 
+// Keep the theme's colours on a disabled button, which Bootstrap would make blue
+.btn-primary:disabled,
+.btn-primary.disabled {
+	background-color: @primary-color;
+	border-color: @primary-color;
+	color: @secondary-color;
+}
+
 .btn-primary:hover,
 .btn-primary:not(:disabled):not(.disabled).active,
 .btn-primary:not(:disabled):not(.disabled):active,
