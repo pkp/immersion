@@ -52,7 +52,7 @@
 	{/if}
 
 	{* Announcements *}
-	{if $numAnnouncementsHomepage && $announcements|@count}
+	{if $numAnnouncementsHomepage && $announcements && $announcements|@count}
 		<section class="announcements{if $isAnnouncementDark} section_dark{/if}"{if $immersionAnnouncementsColor} style="background-color: {$immersionAnnouncementsColor|escape};"{/if}>
 			<div class="container">
 				<header class="row">
