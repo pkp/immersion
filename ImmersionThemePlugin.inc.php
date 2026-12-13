@@ -343,10 +343,14 @@ class ImmersionThemePlugin extends ThemePlugin
                 $templateMgr->assign('immersionHomepageImage', $journal->getLocalizedSetting('homepageImage'));
             }
 
+            // The login modal can't show a captcha, so it isn't used when login requires one
+            $isLoginCaptchaEnabled = Config::getVar('captcha', 'recaptcha') && Config::getVar('captcha', 'captcha_on_login');
+
             $templateMgr->assign(array(
                 'languageToggleLocales' => $locales,
                 'loginUrl' => $loginUrl,
-                'orcidImageUrl' => $orcidImageUrl
+                'orcidImageUrl' => $orcidImageUrl,
+                'isLoginCaptchaEnabled' => $isLoginCaptchaEnabled,
             ));
         }
     }
