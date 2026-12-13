@@ -26,6 +26,10 @@
 
 	{call_hook name="Templates::Index::journal"}
 
+	{if $categories && $categories->count()}
+		{include file="frontend/components/categoryHeader.tpl" categories=$categories}
+	{/if}
+
 	{if $showJournalDescription && $currentJournal->getLocalizedDescription()}
 		<section class="journal-description{if $isJournalDescriptionDark} section_dark{/if}"{if $journalDescriptionColour} style="background-color: {$journalDescriptionColour|escape};"{/if}>
 			<div class="container">
@@ -72,6 +76,11 @@
 				</ul>
 			</div>
 		</section>
+	{/if}
+
+	{* Latest published articles *}
+	{if $publishedPublications && $publishedPublications->count()}
+		{include file="frontend/objects/latest_article.tpl" articles=$publishedPublications heading="h3"}
 	{/if}
 
 	{if $issue}
