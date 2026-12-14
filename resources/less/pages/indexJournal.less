@@ -63,3 +63,24 @@
 	font-size: smaller;
 	margin-bottom: 10px;
 }
+
+// Links to the journal's categories
+
+.categories-header {
+	background-color: #fff;
+	padding: 5vh 0;
+}
+
+.categories-header__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 0;
+	padding-left: 0;
+	list-style: none;
+}
+
+// The journal's latest articles, like the sections of an issue
+
+.latest-articles:extend(.issue-section all) {}
+
