@@ -30,15 +30,15 @@
 			{if $navigationMenuItemAssignment->navigationMenuItem->getType() == "NMI_TYPE_USER_LOGIN" && $requestedOp|escape == "register"}
 				<li class="{$liClass|escape} nav-item">
 					<a class="{if $id === "navigationUser"}main-header__admin-link{elseif $id === "navigationPrimary"}main-header__nav-link{/if}"
-					   href="{$navigationMenuItemUrl}"{if $navigationMenuItemPath == $navigationMenuCurrentUrl} aria-current="page"{/if}>
-						{$navigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()}
+					   href="{$navigationMenuItemUrl|escape}"{if $navigationMenuItemPath == $navigationMenuCurrentUrl} aria-current="page"{/if}>
+						{$navigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()|escape}
 					</a>
 				</li>
 			{else}
 				<li class="{$liClass|escape} {$navigationMenuItemAssignment->navigationMenuItem->getType()|lower} nav-item{if $hasSubmenu} dropdown{/if}">
 					<a class="{if $id === "navigationUser"}main-header__admin-link{elseif $id === "navigationPrimary"}main-header__nav-link{/if}{if $hasSubmenu} dropdown-toggle{/if}"
-					   href="{$navigationMenuItemUrl}"{if $navigationMenuItemPath == $navigationMenuCurrentUrl} aria-current="page"{/if}{if $hasSubmenu} role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"{/if}>
-						{$navigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()}
+					   href="{$navigationMenuItemUrl|escape}"{if $navigationMenuItemPath == $navigationMenuCurrentUrl} aria-current="page"{/if}{if $hasSubmenu} role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"{/if}>
+						{$navigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()|escape}
 					</a>
 					{if $hasSubmenu}
 						<ul class="dropdown-menu{if $id==="navigationUser"} dropdown-menu-right{/if}">
@@ -48,8 +48,8 @@
 									{assign var=childNavigationMenuItemPath value=$childNavigationMenuItemUrl|regex_replace:"/[\?#].*$/":""}
 									<li class="{$liClass|escape} dropdown-item">
 										<a class="nav-link"
-										   href="{$childNavigationMenuItemUrl}"{if $childNavigationMenuItemPath == $navigationMenuCurrentUrl} aria-current="page"{/if}>
-											{$childNavigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()}
+										   href="{$childNavigationMenuItemUrl|escape}"{if $childNavigationMenuItemPath == $navigationMenuCurrentUrl} aria-current="page"{/if}>
+											{$childNavigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()|escape}
 										</a>
 									</li>
 								{/if}
